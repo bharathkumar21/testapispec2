@@ -19,12 +19,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                  message:
-                    type: string
+                $ref: '#/components/schemas/accAccessControlAIDResponse'
 components:
   schemas:
     accAccessControlAIDRequest:
@@ -100,3 +95,20 @@ components:
           type: string
         eligibleForSharing:
           type: boolean
+    accAccessControlAIDResponse:
+      type: object
+      required:
+        - resultInfo
+      properties:
+        resultInfo:
+          $ref: '#/components/schemas/resultInfoDetails'
+    resultInfoDetails:
+      type: object
+      required:
+        - resultCode
+        - resultText
+      properties:
+        resultCode:
+          type: integer
+        resultText:
+          type: string
